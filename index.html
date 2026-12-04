@@ -110,7 +110,7 @@
                     <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
                     <li><a href="#autores" class="nav-link">Autores</a></li>
                     <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
-                    <li><a href="#testimonios" class="nav-link">Testimonios</a></li>
+                    <li><a href="#testimonios" class="nav-link">Reseñas</a></li>
                 </ul>
             </div>
             <div class="nav-right">
@@ -347,20 +347,62 @@
                     <div class="author-image">
                         <img src="imagenes autores/AUTORA ALI.png" alt="Alina T. Olmos" loading="lazy" style="object-fit: cover; object-position: center 25%;">
                         <div class="author-overlay">
-                            <span class="author-books">1 LIBRO</span>
+                            <span class="author-books">2 LIBROS</span>
                         </div>
                     </div>
                     <div class="author-info">
                         <span class="author-location">Argentina, Córdoba</span>
                         <h3 class="author-name">Alina T. Olmos</h3>
                         <p class="author-bio">Escritora argentina.
-                            “ABUELOS EN LÍNEA: Una guía práctica para entrar al mundo digital”. <br>
-                            Es su primer libro, pensado para acompañar a los adultos mayores
+                            Autora de “ABUELOS EN LÍNEA” y “DESCONECTADOS”. <br>
+                            Su primer libro está pensado para acompañar a los adultos mayores
                             <button id="verMasOlmos" class="btn btn-outline" onclick="document.getElementById('olmos').classList.replace('oculto', 'visto'); this.remove();" style="margin: 20px;">ver mas</button>
                             <span id="olmos" class="oculto">
                                 en sus primeros pasos con la tecnología: el celular, la computadora,
                                 WhatsApp, el correo y los videos, explicados paso a paso y con un
                                 lenguaje simple y amigable, para que nadie quede afuera del mundo digital.
+                                <br><br>
+                                Su segundo libro, “DESCONECTADOS: Cómo usar el celular sin que el celular nos use”,
+                                propone usar el celular de forma más consciente, con escenas cotidianas,
+                                ciencia explicada fácil y pequeños desafíos, en familia y sin importar la edad.
+                            </span>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="author-card" data-reveal>
+                    <div class="author-image">
+                        <img src="imagenes autores/AUTORA ROCIO.jpg" alt="Rocío Celeste Pucheta" loading="lazy" style="object-fit: cover; object-position: center 30%;">
+                        <div class="author-overlay">
+                            <span class="author-books">1 LIBRO</span>
+                        </div>
+                    </div>
+                    <div class="author-info">
+                        <span class="author-location">Argentina, Córdoba Capital</span>
+                        <h3 class="author-name">Rocío Celeste Pucheta</h3>
+                        <p class="author-bio">Escritora argentina. <br> Autora de “LAS ABUELAS DE LA MEMORIA”.
+                            <button id="verMaspucheta" class="btn btn-outline" onclick="document.getElementById('pucheta').classList.replace('oculto', 'visto'); this.remove();" style="margin: 20px;">ver mas</button>
+                            <span id="pucheta" class="oculto">
+                                Nació en Córdoba capital el 13 de junio de 1992. Es mamá de tres hijos en la Tierra y uno en las estrellas. Es acompañante terapéutica y afectiva de la neurodiversidad, doula y maestra Waldorf en formación. Creadora de historias, busca sembrar en sus lectores imágenes colmadas de sensibilidad, conciencia y amor. En sus cuentos entrelaza su amor por la naturaleza y la belleza de las palabras para llegar al corazón de las infancias, dejando semillas simbólicas que, con el tiempo, puedan florecer en sus almas.
+                            </span>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="author-card" data-reveal>
+                    <div class="author-image">
+                        <img src="imagenes autores/AUTORA CELESTE.jpg" alt="Celeste Romera Francescone" loading="lazy" style="object-fit: cover; object-position: center 25%;">
+                        <div class="author-overlay">
+                            <span class="author-books">1 LIBRO</span>
+                        </div>
+                    </div>
+                    <div class="author-info">
+                        <span class="author-location">Argentina, Córdoba</span>
+                        <h3 class="author-name">Celeste Romera Francescone</h3>
+                        <p class="author-bio">Nació en enero de 2000 en Córdoba, Argentina. <br> “TODO LO QUE PASÓ ANTES DE VOS” es su primer libro.
+                            <button id="verMasromera" class="btn btn-outline" onclick="document.getElementById('romera').classList.replace('oculto', 'visto'); this.remove();" style="margin: 20px;">ver mas</button>
+                            <span id="romera" class="oculto">
+                                Tras ser diagnosticada con un tumor hipofisario y atravesar las secuelas de su cirugía y tratamiento hormonal, transformó su vivencia de la enfermedad y la infertilidad en un camino de resiliencia y reconstrucción personal. Su libro es una obra testimonial en la que combina su voz narrativa honesta e íntima con su experiencia en la comunicación, buscando visibilizar las realidades emocionales del proceso de búsqueda de la maternidad y la importancia de la salud mental.
                             </span>
                         </p>
                     </div>
@@ -389,10 +431,10 @@
             
             <div class="catalog-filters" data-reveal>
                 <button class="filter-btn active" data-filter="all">Todos</button>
-                <button class="filter-btn" data-filter="novela">Novela</button>
-                <button class="filter-btn" data-filter="poesia">poesía</button>
+                <button class="filter-btn" data-filter="poesia">Poesía</button>
                 <button class="filter-btn" data-filter="cuento">Cuento</button>
-                <button class="filter-btn" data-filter="ensayo">Ensayo</button>
+                <button class="filter-btn" data-filter="biografia">Biografía</button>
+                <button class="filter-btn" data-filter="guia">Guías y manuales</button>
             </div>
             
             <div class="books-grid">
@@ -404,7 +446,10 @@
                     data-book-cover="IMAGENES LIBROS/tapa 1er libro.png"
                     data-book-pages="98 pag"
                     data-book-year="2026"
-                    data-book-ml-link="https://articulo.mercadolibre.com.ar/MLA-3672596180-han-una-argentina-con-alma-y-corazon-coreano-_JM">
+                    data-book-ml-link="https://www.mercadolibre.com.ar/libro-de-poemas-han-poesia-argentina-y-coreana/up/MLAU4460010038"
+                    data-book-empretienda-link="COLOCAR-AQUI-EL-LINK-DE-EMPRETIENDA-DE-HAN"
+                    data-book-shopify-link="https://editorialhanra.myshopify.com/products/han-una-argentina-con-alma-y-corazon-coreano"
+                    data-book-digital-link="COLOCAR-AQUI-EL-LINK-DE-LIBRO-DIGITAL-DE-HAN">
                     <div class="book-cover book-cover--warm">
                         <div class="book-spine"></div>
                         <div class="book-front" style="background-image: url('IMAGENES LIBROS/tapa 1er libro.png'); background-size: cover; ">
@@ -438,7 +483,10 @@
                     data-book-cover="IMAGENES LIBROS/2DO LIBRO TAPA.png"
                     data-book-pages="84 pag"
                     data-book-year="2026"
-                    data-book-ml-link="https://articulo.mercadolibre.com.ar/MLA-3672597462-jeong-una-argentina-con-alma-y-corazon-coreano-_JM">
+                    data-book-ml-link="https://www.mercadolibre.com.ar/jeong-una-argentina-con-alma-y-corazon-coreano/p/MLA79996316"
+                    data-book-empretienda-link="COLOCAR-AQUI-EL-LINK-DE-EMPRETIENDA-DE-JEONG"
+                    data-book-shopify-link="https://editorialhanra.myshopify.com/products/jeong-una-argentina-con-alma-y-corazon-coreano"
+                    data-book-digital-link="COLOCAR-AQUI-EL-LINK-DE-LIBRO-DIGITAL-DE-JEONG">
                     <div class="book-cover book-cover--warm">
                         <div class="book-spine"></div>
                         <div class="book-front" style="background-image: url('IMAGENES LIBROS/2DO LIBRO TAPA.png'); background-size: cover; ">
@@ -471,7 +519,10 @@
                     data-book-cover="IMAGENES LIBROS/3er libro.png"
                     data-book-pages="98 pag"
                     data-book-year="2026"
-                    data-book-ml-link="COLOCAR-AQUI-EL-LINK-DE-MERCADO-LIBRE-DE-SAIR">
+                    data-book-ml-link="https://www.mercadolibre.com.ar/libro-de-poemas-sair-poesia-argentina-y-coreana/up/MLAU4917701497"
+                    data-book-empretienda-link="COLOCAR-AQUI-EL-LINK-DE-EMPRETIENDA-DE-SAIR"
+                    data-book-shopify-link="https://editorialhanra.myshopify.com/products/sair-una-argentina-con-alma-y-corazon-coreano"
+                    data-book-digital-link="COLOCAR-AQUI-EL-LINK-DE-LIBRO-DIGITAL-DE-SAIR">
                     <div class="book-cover book-cover--warm">
                         <div class="book-spine"></div>
                         <div class="book-front" style="background-image: url('IMAGENES LIBROS/3er libro.png'); background-size: cover; ">
@@ -496,7 +547,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="book-card" data-category="poesia" data-reveal
+                <article class="book-card" data-category="guia" data-reveal
                     data-book-title="MI PRIMER PASO AL COREANO"
                     data-book-author="Monelli Silvana A."
                     data-book-desc="Una experiencia sensorial para aprender coreano de forma didáctica, cromática e interactiva. Un recorrido donde la vista, el oído y el tacto transforman el aprendizaje en una vivencia."
@@ -504,7 +555,10 @@
                     data-book-cover="IMAGENES LIBROS/coreano.jpeg"
                     data-book-pages="98 pag"
                     data-book-year="2026"
-                    data-book-ml-link="COLOCAR-AQUI-EL-LINK-DE-MERCADO-LIBRE-DE-MI-PRIMER-PASO-AL-COREANO">
+                    data-book-ml-link="https://www.mercadolibre.com.ar/mi-primer-paso-al-coreano-aprende-facil-habla-desde-hoy/up/MLAU4759465646"
+                    data-book-empretienda-link="COLOCAR-AQUI-EL-LINK-DE-EMPRETIENDA-DE-MI-PRIMER-PASO-AL-COREANO"
+                    data-book-shopify-link="https://editorialhanra.myshopify.com/products/mi-primer-paso-al-coreano-aprende-facil-habla-desde-hoy"
+                    data-book-digital-link="COLOCAR-AQUI-EL-LINK-DE-LIBRO-DIGITAL-DE-MI-PRIMER-PASO-AL-COREANO">
                     <div class="book-cover book-cover--warm">
                         <div class="book-spine"></div>
                         <div class="book-front" style="background-image: url('IMAGENES LIBROS/coreano.jpeg'); background-size: cover; ">
@@ -522,7 +576,7 @@
                         
                     </div>
                     <div class="book-details" style="flex-direction: column;">
-                        <span class="book-category">poesía</span>
+                        <span class="book-category">APRENDIZAJE DE IDIOMAS</span>
                         <h4 class="book-title" style="text-align: center;">MI PRIMER PASO AL COREANO <br>
                             Aprende facil, habla desde hoy</h4>
                         <span class="book-author">Monelli Silvana A.</span>
@@ -533,7 +587,7 @@
 
 
                 </article>
-                <article class="book-card" data-category="MANUAL PARA GAMERS" data-reveal
+                <article class="book-card" data-category="guia" data-reveal
                     data-book-title="PRO GAME — El manual rebelde"
                     data-book-author="Monelli Silvana A."
                     data-book-desc="Esta no es una guía cualquiera. Es el manual que rompe las reglas, combinando el rendimiento de élite 
@@ -543,8 +597,10 @@
                     data-book-cover="IMAGENES LIBROS/PRO GAMER.png"
                     data-book-pages="101 pag"
                     data-book-year="2026"
-                    data-book-ml-link="https://articulo.mercadolibre.com.ar/MLA-4145856518-pro-gamer-el-manual-rebelde-gaming-salud-y-estrategias-_JM"
-                    data-book-preventa="true">
+                    data-book-ml-link="https://www.mercadolibre.com.ar/pro-gamer--el-manual-rebelde-gaming-salud-y-estrategias/up/MLAU5764612830"
+                    data-book-empretienda-link="COLOCAR-AQUI-EL-LINK-DE-EMPRETIENDA-DE-PRO-GAME"
+                    data-book-shopify-link="https://editorialhanra.myshopify.com/products/pro-gamer-el-manual-rebelde"
+                    data-book-digital-link="COLOCAR-AQUI-EL-LINK-DE-LIBRO-DIGITAL-DE-PRO-GAME">
                     <div class="book-cover book-cover--warm">
                         <div class="book-spine"></div>
                         <div class="book-front" style="background-image: url('IMAGENES LIBROS/PRO GAMER.png'); background-size: cover; ">
@@ -569,7 +625,7 @@
                         </div>
                     </div>
                 </article>
-                <article class="book-card" data-category="GUÍA PRÁCTICA" data-reveal
+                <article class="book-card" data-category="guia" data-reveal
                     data-book-title="ABUELOS EN LÍNEA — Una guía práctica para entrar al mundo digital"
                     data-book-author="Alina T. Olmos"
                     data-book-desc="Una guía práctica y amigable para que los abuelos den sus primeros pasos en el mundo digital: celular, computadora, WhatsApp, correo, videos y mucho más, explicado paso a paso."
@@ -577,7 +633,10 @@
                     data-book-cover="IMAGENES LIBROS/abuelos en linea.png"
                     data-book-pages="98 pag"
                     data-book-year="2026"
-                    data-book-ml-link="https://articulo.mercadolibre.com.ar/MLA-4145904242-abuelos-en-linea-aprende-a-usar-tu-celular-_JMhttps://articulo.mercadolibre.com.ar/MLA-4145904242-abuelos-en-linea-aprende-a-usar-tu-celular-_JM">
+                    data-book-ml-link="https://www.mercadolibre.com.ar/abuelos-en-linea-aprende-a-usar-tu-celular/up/MLAU5764518838"
+                    data-book-empretienda-link="COLOCAR-AQUI-EL-LINK-DE-EMPRETIENDA-DE-ABUELOS-EN-LINEA"
+                    data-book-shopify-link="https://editorialhanra.myshopify.com/products/abuelos-en-linea"
+                    data-book-digital-link="COLOCAR-AQUI-EL-LINK-DE-LIBRO-DIGITAL-DE-ABUELOS-EN-LINEA">
                     <div class="book-cover book-cover--warm">
                         <div class="book-spine"></div>
                         <div class="book-front" style="background-image: url('IMAGENES LIBROS/abuelos en linea.png'); background-size: cover; ">
@@ -602,6 +661,72 @@
                         </div>
                     </div>
                 </article>
+                <article class="book-card" data-category="cuento" data-reveal
+                    data-book-title="LAS ABUELAS DE LA MEMORIA"
+                    data-book-author="Rocío Celeste Pucheta"
+                    data-book-desc="Un rey que intenta borrar el pasado. Un pueblo que olvida su origen. Y unas abuelas sabias que recuerdan y saben que recuperar la verdad a través del amor es la chispa que volverá a encender la memoria."
+                    data-book-price="$37.500"
+                    data-book-cover="IMAGENES LIBROS/abuelas de la memoria.jpg"
+                    data-book-pages="48 pag"
+                    data-book-year="2026"
+                    data-book-ml-link="https://www.mercadolibre.com.ar/cuento-infantil--las-abuelas-de-la-memoria/up/MLAU6188187256"
+                    data-book-empretienda-link="https://editorialhanra.empretienda.com.ar/libros/las-abuelas-de-la-memoria-rocio-celeste-pucheta"
+                    data-book-shopify-link="https://editorialhanra.myshopify.com/products/las-abuelas-de-la-memoria-rocio-celeste-pucheta"
+                    data-book-digital-link="https://play.google.com/store/books/details?id=ZlU4EgAAQBAJ">
+                    <div class="book-cover book-cover--warm">
+                        <div class="book-spine"></div>
+                        <div class="book-front" style="background-image: url('IMAGENES LIBROS/abuelas de la memoria.jpg'); background-size: cover; ">
+                        </div>
+                        <div class="book-hover">
+                            <p>Un rey que intenta borrar el pasado. Un pueblo que olvida su origen. Y unas abuelas sabias que recuerdan y saben que recuperar la verdad a través del amor es la chispa que volverá a encender la memoria.</p>
+                            <div class="book-meta">
+                                <span>48 pag</span>
+                                <span>2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-details" style="flex-direction: column;">
+                        <span class="book-category">CUENTO INFANTIL</span>
+                        <h4 class="book-title" style="text-align: center;">LAS ABUELAS <br> DE LA MEMORIA</h4>
+                        <span class="book-author">Rocío Celeste Pucheta</span>
+                        <div class="book-details">
+                            <span class="book-price">$37.500</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="book-card" data-category="biografia" data-reveal
+                    data-book-title="TODO LO QUE PASÓ ANTES DE VOS"
+                    data-book-author="Celeste Romera Francescone"
+                    data-book-desc="Una historia real, íntima y honesta sobre el deseo de ser madre y el camino inesperado que puede implicar intentar conseguirlo."
+                    data-book-price="$38.000"
+                    data-book-cover="IMAGENES LIBROS/todo lo que paso antes de vos.jpg"
+                    data-book-pages="114 pag"
+                    data-book-year="2026"
+                    data-book-ml-link="https://www.mercadolibre.com.ar/todo-lo-que-paso-antes-de-vos--celeste-romera-francescone/up/MLAU6188183550"
+                    data-book-empretienda-link="https://editorialhanra.empretienda.com.ar/libros/todo-lo-que-paso-antes-de-vos-celeste-romera-francescone"
+                    data-book-shopify-link="https://editorialhanra.myshopify.com/products/todo-lo-que-paso-antes-de-vos-celeste-romera-francescone"
+                    data-book-digital-link="COLOCAR-AQUI-EL-LINK-DEL-LIBRO-DIGITAL-DE-TODO-LO-QUE-PASO-ANTES-DE-VOS">
+                    <div class="book-cover book-cover--warm">
+                        <div class="book-spine"></div>
+                        <div class="book-front" style="background-image: url('IMAGENES LIBROS/todo lo que paso antes de vos.jpg'); background-size: cover; ">
+                        </div>
+                        <div class="book-hover">
+                            <p>Una historia real, íntima y honesta sobre el deseo de ser madre y el camino inesperado que puede implicar intentar conseguirlo.</p>
+                            <div class="book-meta">
+                                <span>114 pag</span>
+                                <span>2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-details" style="flex-direction: column;">
+                        <span class="book-category">BIOGRAFÍA</span>
+                        <h4 class="book-title" style="text-align: center;">TODO LO QUE PASÓ <br> ANTES DE VOS</h4>
+                        <span class="book-author">Celeste Romera Francescone</span>
+                        <div class="book-details">
+                            <span class="book-price">$38.000</span>
+                        </div>
+                    </div>
+                </article>
 
                     </div>
                 
@@ -615,46 +740,42 @@
             <div class="section-header section-header--light">
                 <div class="section-label" data-reveal>
                     <span class="label-number">04</span>
-                    <span class="label-text">Testimonios</span>
+                    <span class="label-text">Reseñas</span>
                 </div>
                 <h2 class="section-title" data-reveal>
-                    Lo que dicen nuestros<br><span class="highlight">autores</span>
+                    Lo que dicen nuestros<br><span class="highlight">lectores y autores</span>
                 </h2>
                 <p class="section-subtitle" data-reveal style="color: var(--text-muted, #aaa); font-size: 0.95rem; margin-top: 0.5rem;">
-                    Solo autores de HAN-RA pueden dejar su testimonio.
+                    ¿Leíste o escribiste alguno de nuestros libros? Contanos tu experiencia.
                 </p>
             </div>
 
-            <!-- Add testimony form -->
+            <!-- Formulario de reseña (abierto a todos) -->
             <div class="testimony-form-wrap" data-reveal>
                 <div class="testimony-form-box">
-                    <h3 class="testimony-form-title">Dejar un testimonio</h3>
-                    <p class="testimony-form-desc">Ingresá tu código de autor para verificar tu identidad.</p>
-                    
-                    <div id="testimonyStep1">
-                        <div class="testimony-input-row">
-                            <input type="text" id="authorCode" placeholder="Código de autor" class="testimony-input" />
-                            <button class="btn btn-primary" onclick="verifyAuthorCode()">
-                                <span class="btn-text">Verificar</span>
-                            </button>
-                        </div>
-                        <p id="codeError" class="testimony-error" style="display:none;">Código inválido.</p>
-                    </div>
+                    <h3 class="testimony-form-title">Dejar una reseña</h3>
+                    <p class="testimony-form-desc">Contá qué te pareció el libro o, si sos autor/a de HAN-RA, cómo fue tu experiencia.</p>
 
-                    <div id="testimonyStep2" style="display:none;">
-                        <p class="testimony-welcome">¡Código verificado! Completá tus datos.</p>
-                        <input type="text" id="authorName" class="testimony-input" placeholder="Tu nombre completo" style="margin-bottom:0.75rem;width:100%;display:block;" />
-                        <input type="text" id="authorBook" class="testimony-input" placeholder="Título de tu libro" style="margin-bottom:0.75rem;width:100%;display:block;" />
-                        <textarea id="testimonyText" class="testimony-textarea" placeholder="Escribí tu testimonio aquí..." rows="4"></textarea>
+                    <div id="testimonyForm">
+                        <input type="text" id="authorName" class="testimony-input" placeholder="Tu nombre" maxlength="60" style="margin-bottom:0.75rem;width:100%;display:block;" />
+                        <div class="review-role" role="radiogroup" aria-label="¿Leíste o escribiste el libro?" style="display:flex;gap:0.5rem;margin-bottom:0.75rem;">
+                            <label class="review-role-option"><input type="radio" name="reviewRole" value="lector" checked> Leí el libro</label>
+                            <label class="review-role-option"><input type="radio" name="reviewRole" value="autor"> Escribí el libro</label>
+                        </div>
+                        <select id="authorBook" class="testimony-input" style="margin-bottom:0.75rem;width:100%;display:block;">
+                            <option value="">¿Qué libro leíste?</option>
+                        </select>
+                        <textarea id="testimonyText" class="testimony-textarea" placeholder="Escribí tu reseña aquí..." rows="4" maxlength="1000"></textarea>
                         <button class="btn btn-primary" onclick="submitTestimony()">
-                            <span class="btn-text">Publicar testimonio</span>
+                            <span class="btn-text">Publicar reseña</span>
                             <span class="btn-icon">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
                                 </svg>
                             </span>
                         </button>
-                        <p id="testimonySuccess" class="testimony-success" style="display:none;">¡Gracias! Tu testimonio fue publicado.</p>
+                        <p id="testimonyError" class="testimony-error" style="display:none;">Completá tu nombre, el libro y tu reseña.</p>
+                        <p id="testimonySuccess" class="testimony-success" style="display:none;">¡Gracias! Tu reseña fue publicada.</p>
                     </div>
                 </div>
             </div>
@@ -872,12 +993,40 @@
                 </div>
                 <span class="book-modal-price" id="bookModalPrice"></span>
 
-                <div id="bookModalBuyWrap" style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-                    <a href="#" target="_blank" rel="noopener" class="btn-buy-mp" id="bookModalBuyBtn">
-                        Comprar en Mercado Libre
+                <div id="bookModalBuyWrap" class="book-modal-buy">
+                    <span class="buy-group-label">Libro físico</span>
+                    <a href="#" target="_blank" rel="noopener" class="buy-option buy-option--primary" id="bookModalBuyBtn">
+                        <span class="buy-option-icon" aria-hidden="true">ML</span>
+                        <span class="buy-option-text">
+                            <span class="buy-option-name">Mercado Libre</span>
+                            <span class="buy-option-sub">Compra protegida · envíos a todo el país</span>
+                        </span>
+                        <span class="buy-option-status"><span class="buy-option-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="buy-option-soon">Próximamente</span></span>
                     </a>
-                    <a href="https://editorialhanra.empretienda.com.ar" target="_blank" rel="noopener" class="btn-buy-mp" style="background: transparent; border: 1.5px solid var(--color-accent); color: var(--color-accent);">
-                        Comprar en empretienda
+                    <a href="https://editorialhanra.empretienda.com.ar" target="_blank" rel="noopener" class="buy-option" id="bookModalEmpBtn">
+                        <span class="buy-option-icon" aria-hidden="true">E</span>
+                        <span class="buy-option-text">
+                            <span class="buy-option-name">Empretienda</span>
+                            <span class="buy-option-sub">Tienda oficial de HAN-RA</span>
+                        </span>
+                        <span class="buy-option-status"><span class="buy-option-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="buy-option-soon">Próximamente</span></span>
+                    </a>
+                    <a href="#" target="_blank" rel="noopener" class="buy-option" id="bookModalShopifyBtn">
+                        <span class="buy-option-icon" aria-hidden="true">S</span>
+                        <span class="buy-option-text">
+                            <span class="buy-option-name">Shopify</span>
+                            <span class="buy-option-sub">Tienda online</span>
+                        </span>
+                        <span class="buy-option-status"><span class="buy-option-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="buy-option-soon">Próximamente</span></span>
+                    </a>
+                    <span class="buy-group-label">Libro digital</span>
+                    <a href="#" target="_blank" rel="noopener" class="buy-option" id="bookModalDigitalBtn">
+                        <span class="buy-option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg></span>
+                        <span class="buy-option-text">
+                            <span class="buy-option-name">eBook</span>
+                            <span class="buy-option-sub">Para leer en celular, tablet o compu</span>
+                        </span>
+                        <span class="buy-option-status"><span class="buy-option-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="buy-option-soon">Próximamente</span></span>
                     </a>
                 </div>
                 <a href="#" target="_blank" rel="noopener" class="btn-buy-mp btn-wa" id="bookModalWaBtn" style="display: none;">

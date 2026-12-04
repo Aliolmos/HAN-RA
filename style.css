@@ -2433,3 +2433,226 @@ section {
         grid-template-columns: 1fr;
     }
 }
+/* ─── Modal del libro: que los botones de compra entren en pantallas bajas ─── */
+.book-modal-cover img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 34vh;
+    margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+    .book-modal-content {
+        max-width: 860px;
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: var(--space-8);
+        align-items: center;
+    }
+    .book-modal-close {
+        position: absolute;
+        top: var(--space-4);
+        right: var(--space-4);
+        z-index: 2;
+    }
+    .book-modal-cover {
+        grid-column: 1;
+        grid-row: 1;
+        max-width: 240px;
+        margin: 0;
+    }
+    .book-modal-cover img {
+        width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+    }
+    .book-modal-info {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+        align-items: flex-start;
+    }
+}
+
+/* Botón de compra sin link todavía */
+.btn-buy-mp.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: default;
+    filter: grayscale(0.6);
+}
+.btn-buy-mp small {
+    font-size: 0.7em;
+    font-weight: 400;
+    margin-left: 0.3em;
+    text-transform: none;
+}
+
+/* Botones de compra del modal en grilla de 2 columnas */
+.book-modal-buy {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: var(--space-4);
+}
+.book-modal-buy .btn-buy-mp {
+    margin-top: 0;
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+    font-size: 0.78rem;
+}
+@media (max-width: 480px) {
+    .book-modal-buy {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Selector "Leí el libro / Escribí el libro" en reseñas */
+.review-role-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: var(--color-gray-100, #ddd);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.review-role-option:has(input:checked) {
+    border-color: var(--color-accent);
+    background: rgba(201, 162, 39, 0.12);
+}
+.review-role-option input {
+    accent-color: var(--color-accent);
+}
+
+/* ═══ Dónde comprar: lista de opciones en el modal del libro ═══ */
+.book-modal-buy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: var(--space-4);
+    grid-template-columns: none;
+}
+.buy-group-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gray-400, #8a8a8a);
+    margin-top: 0.35rem;
+}
+.buy-option {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-gray-100, #eee);
+    text-decoration: none;
+    text-align: left;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.buy-option:hover,
+.buy-option:focus-visible {
+    border-color: var(--color-accent);
+    background: rgba(201, 162, 39, 0.08);
+    transform: translateX(3px);
+    outline: none;
+}
+.buy-option-icon {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(201, 162, 39, 0.12);
+    color: var(--color-accent-light, #e4c45a);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+}
+.buy-option-icon svg { width: 20px; height: 20px; }
+.buy-option-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.buy-option-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+}
+.buy-option-sub {
+    font-size: 0.76rem;
+    color: var(--color-gray-400, #9a9a9a);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.buy-option-status { flex: 0 0 auto; display: flex; align-items: center; }
+.buy-option-go { display: grid; place-items: center; width: 22px; height: 22px; color: var(--color-accent-light, #e4c45a); }
+.buy-option-go svg { width: 18px; height: 18px; }
+.buy-option-soon {
+    display: none;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--color-gray-400, #9a9a9a);
+}
+/* Opción destacada (Mercado Libre) */
+.buy-option--primary {
+    border-color: rgba(201, 162, 39, 0.55);
+    background: linear-gradient(135deg, rgba(228, 196, 90, 0.16), rgba(201, 162, 39, 0.06));
+}
+.buy-option--primary .buy-option-icon {
+    background: linear-gradient(135deg, var(--color-accent-light, #e4c45a), var(--color-accent, #c9a227));
+    color: var(--color-black, #111);
+}
+/* Opción sin link todavía */
+.buy-option.is-disabled {
+    pointer-events: none;
+    cursor: default;
+    opacity: 0.45;
+    background: transparent;
+    border-style: dashed;
+}
+.buy-option.is-disabled .buy-option-icon { background: rgba(255, 255, 255, 0.06); color: var(--color-gray-400, #9a9a9a); }
+.buy-option.is-disabled .buy-option-go { display: none; }
+.buy-option.is-disabled .buy-option-soon { display: inline-block; }
+/* Pantallas bajas: ocultar subtítulos para que entre todo */
+@media (max-height: 760px) and (min-width: 900px) {
+    .buy-option-sub { display: none; }
+    .buy-option { padding: 0.55rem 0.8rem; }
+    .buy-option-icon { flex-basis: 32px; width: 32px; height: 32px; }
+}
+
+@media (max-height: 760px) and (min-width: 900px) {
+    .book-modal-content { padding: var(--space-6) var(--space-8); }
+    .book-modal-info { gap: 0.45rem; }
+    .book-modal-desc {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .book-modal-buy { gap: 0.4rem; margin-top: var(--space-2); }
+    .buy-option { padding: 0.45rem 0.8rem; }
+}

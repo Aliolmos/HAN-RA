@@ -301,7 +301,8 @@ function initBookModal() {
 
         els.img.src        = data.bookCover || '';
         els.img.alt         = data.bookTitle || '';
-        els.category.textContent = card.dataset.category || '';
+        const catLabel = card.querySelector('.book-category');
+        els.category.textContent = (catLabel && catLabel.textContent.trim()) || card.dataset.category || '';
         els.title.textContent    = data.bookTitle || '';
         els.author.textContent   = data.bookAuthor || '';
         els.desc.textContent     = data.bookDesc || '';
@@ -315,11 +316,40 @@ function initBookModal() {
             buyBtn.href = data.bookMlLink || '#';
         }
 
+        // Botones de compra: Mercado Libre, empretienda, Shopify y libro digital.
+        // Cada libro tiene sus links en index.html (data-book-ml-link, data-book-empretienda-link,
+        // data-book-shopify-link, data-book-digital-link). Mientras el link sea "COLOCAR-AQUI-..."
+        // o esté vacío, el botón se muestra desactivado con "Próximamente".
+        // Empretienda, si no tiene link propio, lleva a la tienda general.
+        const hasLink = (l) => !!l && !l.startsWith('COLOCAR-AQUI');
+        [
+            ['bookModalBuyBtn',     data.bookMlLink,          null],
+            ['bookModalEmpBtn',     data.bookEmpretiendaLink, 'https://editorialhanra.empretienda.com.ar'],
+            ['bookModalShopifyBtn', data.bookShopifyLink,     null],
+            ['bookModalDigitalBtn', data.bookDigitalLink,     null]
+        ].forEach(([id, link, fallback]) => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            const url = hasLink(link) ? link : fallback;
+            btn.style.display = '';
+            if (url) {
+                btn.href = url;
+                btn.classList.remove('is-disabled');
+                btn.removeAttribute('aria-disabled');
+                btn.removeAttribute('tabindex');
+            } else {
+                btn.href = '#';
+                btn.classList.add('is-disabled');
+                btn.setAttribute('aria-disabled', 'true');
+                btn.setAttribute('tabindex', '-1');
+            }
+        });
+
         // Libros en preventa: solo botón de WhatsApp para reservar
         const buyWrap = document.getElementById('bookModalBuyWrap');
         const waBtn   = document.getElementById('bookModalWaBtn');
         const preventa = data.bookPreventa === 'true';
-        if (buyWrap) buyWrap.style.display = preventa ? 'none' : 'flex';
+        if (buyWrap) buyWrap.style.display = preventa ? 'none' : '';
         if (waBtn) {
             waBtn.style.display = preventa ? 'inline-flex' : 'none';
             const msg = `Hola! Quiero reservar el libro "${data.bookTitle}" en preventa.`;
@@ -459,84 +489,103 @@ function initContactForm() {
 }
 
 /* ─────────────────────────────────────────
-   SISTEMA DE TESTIMONIOS CON CÓDIGO DE AUTOR
+   RESEÑAS / TESTIMONIOS — abiertos a todos los lectores
    ───────────────────────────────────────── */
 
-// Códigos válidos de autores: { código: { nombre, libro } }
-// Podés agregar más acá cuando incorpores nuevos autores.
-// Valida cualquier código HANRA-001 a HANRA-1000
-function isValidCode(code) {
-    const match = code.match(/^HANRA-(\d{3,4})$/);
-    if (!match) return false;
-    const num = parseInt(match[1]);
-    return num >= 1 && num <= 1000;
+// Evita que alguien inyecte HTML o scripts en las reseñas
+function escapeHTML(str) {
+    return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-let verifiedAuthor = null;
+// Llena el desplegable "¿Qué libro leíste?" con los libros del catálogo
+function fillReviewBookOptions() {
+    const select = document.getElementById('authorBook');
+    if (!select) return;
+    const titles = [...document.querySelectorAll('.book-card')]
+        .map(c => (c.dataset.bookTitle || '').split(' — ')[0].trim())
+        .filter((t, i, arr) => t && arr.indexOf(t) === i);
+    titles.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = t;
+        select.appendChild(opt);
+    });
+}
+document.addEventListener('DOMContentLoaded', fillReviewBookOptions);
+
+// Cambia el texto del desplegable según si leyó o escribió el libro
+document.addEventListener('change', (e) => {
+    if (e.target && e.target.name === 'reviewRole') {
+        const first = document.querySelector('#authorBook option[value=""]');
+        if (first) first.textContent = e.target.value === 'autor' ? '¿Qué libro escribiste?' : '¿Qué libro leíste?';
+        const txt = document.getElementById('testimonyText');
+        if (txt) txt.placeholder = e.target.value === 'autor' ? 'Contá cómo fue tu experiencia con HAN-RA...' : 'Escribí tu reseña aquí...';
+    }
+});
 
 async function loadTestimonials() {
     const grid = document.getElementById('testimonialsGrid');
     if (!grid) return;
 
-    grid.innerHTML = '<p style="text-align:center;color:#aaa;padding:2rem;">Cargando testimonios...</p>';
+    grid.innerHTML = '<p style="grid-column:1 / -1;width:100%;text-align:center;color:#aaa;padding:2rem;">Cargando reseñas...</p>';
 
     try {
         const testimonios = await window.cargarTestimonios();
         if (!testimonios || testimonios.length === 0) {
-            grid.innerHTML = '<p style="text-align:center;color:#aaa;padding:2rem;">Todavía no hay testimonios.</p>';
+            grid.innerHTML = '<p style="grid-column:1 / -1;width:100%;text-align:center;color:#aaa;padding:2rem;">Todavía no hay reseñas. ¡Sé el primero en dejar una!</p>';
             return;
         }
-        grid.innerHTML = testimonios.map(t => `
+        grid.innerHTML = testimonios.map(t => {
+            const nombre = escapeHTML(t.nombre);
+            const libro  = escapeHTML(t.libro);
+            // Los testimonios viejos (sin "tipo") eran de autores
+            const detalle = t.tipo === 'lector' ? `Leyó "${libro}"` : `Autora/Autor de "${libro}"`;
+            return `
             <article class="testimonial">
                 <div class="testimonial-content">
                     <svg class="testimonial-quote" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
                     </svg>
-                    <blockquote>${t.texto}</blockquote>
+                    <blockquote>${escapeHTML(t.texto)}</blockquote>
                 </div>
                 <footer class="testimonial-author">
-                    <div class="testimonial-avatar">${t.nombre.charAt(0)}</div>
+                    <div class="testimonial-avatar">${escapeHTML(String(t.nombre || '?').trim().charAt(0).toUpperCase())}</div>
                     <div class="testimonial-info">
-                        <cite>${t.nombre}</cite>
-                        <span>Autora/Autor de "${t.libro}"</span>
+                        <cite>${nombre}</cite>
+                        <span>${detalle}</span>
                     </div>
                 </footer>
-            </article>
-        `).join('');
+            </article>`;
+        }).join('');
     } catch(e) {
         console.error(e);
-        grid.innerHTML = '<p style="text-align:center;color:#aaa;padding:2rem;">Error al cargar testimonios.</p>';
-    }
-}
-
-function verifyAuthorCode() {
-    const code = document.getElementById('authorCode').value.trim().toUpperCase();
-    const errorEl = document.getElementById('codeError');
-
-    if (isValidCode(code)) {
-        verifiedAuthor = { codigo: code };
-        errorEl.style.display = 'none';
-        document.getElementById('testimonyStep1').style.display = 'none';
-        document.getElementById('testimonyStep2').style.display = 'block';
-    } else {
-        errorEl.style.display = 'block';
+        grid.innerHTML = '<p style="grid-column:1 / -1;width:100%;text-align:center;color:#aaa;padding:2rem;">Error al cargar las reseñas.</p>';
     }
 }
 
 async function submitTestimony() {
-    const nombre    = document.getElementById('authorName').value.trim();
+    const nombre    = document.getElementById('authorName').value.trim().slice(0, 60);
     const libro     = document.getElementById('authorBook').value.trim();
-    const texto     = document.getElementById('testimonyText').value.trim();
+    const texto     = document.getElementById('testimonyText').value.trim().slice(0, 1000);
+    const roleEl    = document.querySelector('input[name="reviewRole"]:checked');
+    const tipo      = roleEl && roleEl.value === 'autor' ? 'autor' : 'lector';
     const successEl = document.getElementById('testimonySuccess');
-    const btn       = document.querySelector('#testimonyStep2 .btn-primary');
+    const errorEl   = document.getElementById('testimonyError');
+    const btn       = document.querySelector('#testimonyForm .btn-primary');
 
-    if (!nombre || !libro || !texto || !verifiedAuthor) return;
+    if (!nombre || !libro || !texto) {
+        errorEl.style.display = 'block';
+        return;
+    }
+    errorEl.style.display = 'none';
 
     btn.disabled = true;
     btn.querySelector('.btn-text').textContent = 'Publicando...';
 
     try {
-        await window.guardarTestimonio({ nombre, libro, texto });
+        await window.guardarTestimonio({ nombre, libro, texto, tipo });
 
         document.getElementById('authorName').value    = '';
         document.getElementById('authorBook').value    = '';
@@ -546,12 +595,8 @@ async function submitTestimony() {
 
         setTimeout(() => {
             successEl.style.display = 'none';
-            document.getElementById('testimonyStep2').style.display = 'none';
-            document.getElementById('testimonyStep1').style.display = 'block';
-            document.getElementById('authorCode').value = '';
-            verifiedAuthor = null;
             btn.disabled = false;
-            btn.querySelector('.btn-text').textContent = 'Publicar testimonio';
+            btn.querySelector('.btn-text').textContent = 'Publicar reseña';
         }, 3000);
     } catch(e) {
         console.error(e);

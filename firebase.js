@@ -22,11 +22,12 @@ const app = initializeApp(firebaseConfig);
 const db  = getFirestore(app);
 
 // Guardar testimonio en Firestore
-window.guardarTestimonio = async function({ nombre, libro, texto }) {
+window.guardarTestimonio = async function({ nombre, libro, texto, tipo = "lector" }) {
     await addDoc(collection(db, "testimonios"), {
         nombre,
         libro,
         texto,
+        tipo,
         fecha: serverTimestamp()
     });
 };
