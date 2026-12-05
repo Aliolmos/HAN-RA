@@ -2656,3 +2656,14 @@ section {
     .book-modal-buy { gap: 0.4rem; margin-top: var(--space-2); }
     .buy-option { padding: 0.45rem 0.8rem; }
 }
+
+/* Biografías de autoras justificadas */
+.author-bio {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+.author-bio .btn {
+    display: block;
+    margin: 20px auto !important;
+}
